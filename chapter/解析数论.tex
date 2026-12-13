@@ -257,4 +257,35 @@ c_q(n)=\sum_{d\mid(q,n)}d\,\mu(q/d)
 \]
 因此均方尺度为 $\log T$。该平均值不表示每一点都满足 $|\zeta(1/2+it)|\asymp\sqrt{\log t}$，也不单独证明 Riemann 假设。
 \clearpage
+\section{数域上的扩展黎曼猜想}
+
+\subsection{Dedekind \texorpdfstring{$\zeta$}{zeta} 函数与素理想计数}\label{sec:ant-dedekind-erh}
+\index{Dedekind zeta 函数的显式公式|hyperpage}
+
+设 $K$ 为数域，$N\mathfrak a=|\mathcal O_K/\mathfrak a|$ 为非零整理想的范数。在 $\operatorname{Re}s>1$ 时，Dedekind $\zeta$ 函数及其对数导数为
+\[
+\begin{aligned}
+\zeta_K(s)&=\prod_{\mathfrak p}\bigl(1-(N\mathfrak p)^{-s}\bigr)^{-1},\\
+-\frac{\zeta_K'}{\zeta_K}(s)&=
+\sum_{\mathfrak p}\sum_{j\ge1}(\log N\mathfrak p)(N\mathfrak p)^{-js}.
+\end{aligned}
+\]
+这里 $\mathfrak p$ 遍历非零素理想。若 $\mathfrak p$ 在有理素数 $p$ 上方，且剩余次数为 $f$，则 $N\mathfrak p=p^f$。因此有理素数的分解型直接决定 Euler 因子的形状。以二次数域为例，取 $u=p^{-s}$。分裂、惰性和分歧素数对应的局部因子分别为 $(1-u)^{-2}$、$(1-u^2)^{-1}$ 和 $(1-u)^{-1}$。这些因子也可分别写成 $(1-u)^{-1}(1-\chi_K(p)u)^{-1}$，其中二次特征 $\chi_K(p)$ 分别取 $1,-1,0$。于是 $\zeta_K(s)=\zeta(s)L(s,\chi_K)$。这给出了从本原 Dirichlet $L$ 函数过渡到数域 $\zeta$ 函数的具体例子。\cite{oaiDedekindERH}
+
+令 $W$ 为支撑紧致于 $(0,\infty)$ 的光滑权，并记 $\widehat W(s)=\int_0^\infty W(u)u^{s-1}\,du$。在 $c>1$ 处用 Mellin 反演可得
+\[
+\sum_{\mathfrak p,j\ge1}(\log N\mathfrak p)
+W\!\left(\frac{(N\mathfrak p)^j}{X}\right)
+=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}
+-\frac{\zeta_K'}{\zeta_K}(s)\,\widehat W(s)X^s\,ds .
+\]
+移动积分线时，$s=1$ 的极点贡献 $X\widehat W(1)$。若 $\rho$ 是重数为 $m_\rho$ 的零点，则对应的留数为 $-m_\rho X^\rho\widehat W(\rho)$。这个符号来自对数导数前的负号。若 $\operatorname{Re}\rho=\beta>1/2$，则在 $\widehat W(\rho)\ne0$ 时，单项量级为 $X^\beta$，其相位还随 $\operatorname{Im}\rho\log X$ 改变。控制整体零点和需要选权、平滑并对伸缩参数作一致估计。\cite{oaiDedekindERH}
+
+\subsection{Frobenius 类加权与素数和主项}
+\index{Frobenius 类加权素数和|hyperpage}
+
+设 $K/\mathbb Q$ 为 Galois 扩张，群为 $G$，次数为 $d$。对一个共轭类 $C\subseteq G$，以类函数 $F_C(g)=\mathbf 1_C(g)/|C|$ 选取指定分解型的未分歧素数。Chebotarev 密度定理给出该类的素数密度为 $|C|/d$，因此 $F_C$ 的平均值是 $1/d$。例如在二次情形，恒等元和非恒等元各自成类，分别选出分裂与惰性素数，两类权的平均值均为 $1/2$。
+
+在 OpenAI 预印本使用的加权和中，若 $E$ 的对数长度为 $\log q$，这个平均值将主项从 $\log q$ 变为 $(\log q)/d$。写 $m\asymp X^{1/2-\delta}$、$\xi=\delta/1000$，原稿利用偏线零点导出在所需伸缩范围上一致成立的超额 $m^{-1+\xi}$。乘上构造中的多重性 $m$ 后，超额变为 $m^\xi$，而主项 $m(\log q)/d$ 对应数域中的数位高度。这两项分别进入算术上界和数位构造的比较。持续超额的取得、张量版乘积公式及反证的闭合，见第~\ref{chap:arithmetic-tensor-geometry} 章第~\ref{sec:atg-erh-proof} 节。\cite{oaiDedekindERH}
+
 \end{document}

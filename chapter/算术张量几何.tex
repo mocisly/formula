@@ -1,0 +1,304 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+算术张量几何（arithmetic tensor geometry）是 OpenAI 于 2026 年 12 月公开提出的研究框架。它把欧氏平面上共享指标的几何代价，与有理系数的整除性及数域各处的局部估计联系起来。该批预印本将这些工具用于周期与超越数，并另有手稿将其用于扩展黎曼猜想。Schanuel 猜想等问题早于这套框架，本章将它们作为框架的应用来介绍。\cite{oaiArithmeticTensor,oaiAdelicTensor,oaiTensorPeriods,oaiSchanuel,sutherlandDedekindERH}
+
+\section{共享指标的几何代价}
+\index{算术张量几何|hyperpage}
+\index{共享指标|hyperpage}
+
+设 $S$ 是欧氏平面上的有限点集，每个点对应一个带基的向量空间。张量限制在各个点分别施加线性映射。同一点收到多个张量因子时，先将这些因子合并，再施加该点的映射。对非空子集 $I\subseteq S$，令 $\Delta(I)$ 为其凸包周长的一半。线段的半周长取线段长度，单点的半周长取零。
+
+在 $I$ 的各个点放置 $d$ 维空间。对角张量及共享指标乘积的权重为
+\[
+D_I(d)=\sum_{j=1}^{d}\bigotimes_{x\in I}e_j^{(x)},\qquad
+Y=\bigotimes_\nu D_{I_\nu}(d_\nu),\qquad
+w(Y)=\sum_\nu \Delta(I_\nu)\log_2 d_\nu .
+\]
+未参与某个共享指标的点在相应因子中取一维单位因子。每个 $D_I(d)$ 使 $I$ 内各点使用同一个取值 $j$。两点之间共享指标时，该项权重等于两点距离乘以 $\log_2 d$。例如，边长为 $2$ 的等边三角形三点共享一个有 $8$ 种取值的指标，其权重为 $(6/2)\log_2 8=9$。\cite{oaiArithmeticTensor}
+
+\subsection{张量限制与矩阵秩}
+
+若 $T\in\bigotimes_{x\in S}V_x$，则各点的线性映射 $A_x\colon V_x\to W_x$ 给出限制
+\[
+T\longmapsto \left(\bigotimes_{x\in S} A_x\right)T .
+\]
+对于两点张量，在固定基下这就是矩阵变换 $M\mapsto A_1 M A_2^{\mathsf T}$，矩阵秩不会增大。反过来，秩为 $r$ 的矩阵可经两端的基变换化为只有一个 $r$ 阶单位块的矩阵。因此两点情形完全由秩刻画，置于距离 $\ell$ 的两点时，其几何代价为 $\ell\log_2 r$。同一组格点上的张量积则在每个点重新合并因子。例如 $D_I(d)\otimes D_I(e)$ 的组合指标为 $(j,k)$，共有 $de$ 种取值，故与 $D_I(de)$ 只差基的重编号。其几何代价相加。
+
+\subsection{谱泛函的三条运算规则}
+\index{张量谱泛函|hyperpage}
+
+当 $\Delta(S)>0$ 时，预印本使用非负函数 $\varphi_S$。它在非零纯张量上取值 $1$，在零张量上取值 $0$，并满足
+\[
+\begin{aligned}
+T'\text{ 由 }T\text{ 限制得到}&\ \Longrightarrow\
+  \varphi_S(T')\le\varphi_S(T),\\
+\varphi_S(T\otimes U)&=\varphi_S(T)\varphi_S(U),\\
+\varphi_S(T\oplus U)&=\varphi_S(T)+\varphi_S(U).
+\end{aligned}
+\]
+这里直和要求每个点使用彼此分离的块。置 $H_S(T)=\Delta(S)\log_2\varphi_S(T)$，于是张量积转化为加法。预印本给出的平面兼容性是，加入位于其他点的一维单位因子时，$H_S$ 的值保持不变。特别地，$H_S(D_I(d))=\Delta(I)\log_2 d$，即使 $I$ 只是 $S$ 的一个子集。对共享指标的乘积 $Y$，所有这类兼容泛函给出同一个值 $w(Y)$。一般张量上的估计则使用这些兼容泛函的逐点上确界 $\mathcal P(T)=\sup_H H_S(T)$。\cite{oaiArithmeticTensor}
+
+若 $T_1,\ldots,T_m$ 取值于同一组空间，可以先取直和，再由各点的映射把各个块送回原空间。所得限制是 $\sum_i T_i$。由单调性和直和公式，
+\[
+H_S\left(\sum_{i=1}^m T_i\right)
+\le \Delta(S)\log_2\!\left(\sum_{i=1}^m
+       2^{H_S(T_i)/\Delta(S)}\right)
+\le \max_i H_S(T_i)+\Delta(S)\log_2 m .
+\]
+因此在研究张量幂时，如果项数满足 $\log_2 m=o(n)$，把各项相加引入的这部分代价也是 $o(n)$。
+
+\subsection{为什么二分矩阵秩会遗漏信息}
+
+把点集分为两侧，并分别合并同侧指标，可把张量展开为矩阵。以单位边长等边三角形为例，令 $Y=D_S(d)$，另取
+\[
+U=\sum_{j=2}^{d}
+  (e_1\otimes e_j\otimes e_j+e_j\otimes e_1\otimes e_j
+   +e_j\otimes e_j\otimes e_1),\qquad d\ge2.
+\]
+任取一个顶点与其余两点作二分，$U$ 的 $d$ 行均非零且支撑互不重叠。因此 $U$ 和 $Y$ 的三个二分矩阵秩都是 $d$。但 $U$ 可拆为三个两点共享指标张量之和，每项只在一条边上共享 $d-1$ 种取值，第三点固定为 $e_1$。代入求和估计即得
+\[
+\mathcal P(U)\le \log_2(d-1)+\tfrac32\log_2 3,\qquad
+\mathcal P(Y)=\tfrac32\log_2 d .
+\]
+两者的谱代价差在 $d\to\infty$ 时可无界增长。这个例子展示了三点共用一个指标与三条边分别承载指标在几何代价上的差别。\cite{oaiArithmeticTensor}
+
+\section{欧氏误差与整除误差}
+\index{双误差估计|hyperpage}
+
+预印本的双误差下界考虑固定的共享指标乘积 $Y$ 及其张量幂。写成
+\[
+Y^{\otimes n}=Z_n+G_n+L_n,\qquad
+Z_n\in 2^{-b_n}\mathbb Z,\qquad G_n\in 2^{q_n}\mathbb Z
+\quad\text{（系数逐项）},
+\]
+其中 $b_n\ge0$、$q_n\ge1$ 为整数，且
+\[
+\frac{b_n}{q_n}\longrightarrow 0,\qquad
+\frac{\|L_n\|_F}{\|Y\|_F^{\,n}}\longrightarrow 0 .
+\]
+这里 $\|\cdot\|_F$ 为张量系数的欧氏范数。$G_n$ 由整除条件控制，$L_n$ 由实数大小控制。若 $Z_n$ 是 $2^{o(n)}$ 个两点共享指标乘积经张量限制后相加所得，预印本给出的结论是，至少有一个这样的乘积，其加权连线总长度达到 $n w(Y)-o(n)$。这一估计把近似所容许的两类误差都纳入同一个几何下界。\cite{oaiArithmeticTensor}
+
+\subsection{有限尺度估计如何推出渐近下界}
+
+固定一个共享指标乘积 $Y$，记 $D_Y$ 为它的全部系数位置数，包括零系数的位置。对于 $Y=Z+G+L$，其中 $Z$ 的系数属于 $2^{-b}\mathbb Z$、$G$ 的系数属于 $2^q\mathbb Z$，预印本给出的有限尺度式为
+\[
+\begin{gathered}
+\alpha=\log_2(1+3\|L\|_F/\|Y\|_F),\qquad
+\beta=\frac{b}{b+q},\qquad \alpha+\beta<1,\\
+(1-\alpha-\beta)\bigl(\mathcal P(Y)-\mathcal P(Z)\bigr)
+\le(\alpha+\beta)\operatorname{diam}(S)\log_2 D_Y
+       +\Delta(S)\log_2 3 .
+\end{gathered}
+\]
+$b$ 记录允许进入有理系数分母的二进制位数，$q$ 记录整除精度。比如一个系数满足 $1=(1-2^{10})+2^{10}$，整除项可很大，而欧氏误差为零。反过来，$\lvert 2^{-10}\rvert$ 在实数中很小，但其 $2$ 进绝对值为 $2^{10}$。两个参数分别量化了这两种误差对代价下界的影响。\cite{oaiArithmeticTensor}
+
+把有限尺度式用在 $Y^{\otimes n}$ 上时，$D_{Y^{\otimes n}}=D_Y^n$，而 $\mathcal P(Y^{\otimes n})=n w(Y)$。将不等式除以 $n$，由 $\alpha_n,\beta_n\to 0$ 可得
+\[
+\liminf_{n\to\infty}\frac{\mathcal P(Z_n)}{n}\ge w(Y).
+\]
+如果 $Z_n$ 有 $m_n$ 个由两点连线构造的项，记其中最大的加权连线总长度为 $W_n$。限制的单调性和上节的求和估计给出 $\mathcal P(Z_n)\le W_n+\Delta(S)\log_2 m_n$。于是 $\log_2 m_n=o(n)$ 时，$W_n\ge n w(Y)-o(n)$。例如在单位边长三角形的三个点各自保存同一串 $n$ 位二进制数据，相应目标为 $D_S(2)^{\otimes n}$，这个下界就是 $3n/2-o(n)$。
+
+\subsection{矩阵展平的秩界与分母控制}
+\index{双误差下的矩阵秩|hyperpage}
+
+固定一个二分切割，把两侧各自的指标合并为行、列指标。若共享指标乘积 $Y$ 的展平矩阵秩为 $r$，且 $Y=Z+G+E$ 中各系数满足 $Z\in2^{-b}\mathbb Z$、$G\in2^q\mathbb Z$，并有 $\|E\|_F\le\varepsilon\|Y\|_F$，其中 $b\ge0$、$q\ge1$ 为整数，$0\le\varepsilon<1$，则原稿给出 $Z$ 的展平矩阵秩 $R$ 的下界
+\[
+R\ge (1-\varepsilon^2)r\,
+\frac{q-\log_2(1+\varepsilon/\sqrt{1-\varepsilon^2})}{q+b}.
+\]
+证明先在 $Y$ 的展平矩阵中找出相对误差较小的单位块。对扰动后该块的非零子式，一方面利用系数的整除性和分母给出绝对值下界，另一方面由奇异值给出上界。两条界放在一起限制秩能下降多少。\cite{oaiArithmeticTensor}
+
+例如取 $\varepsilon=0$、$q=8$、$b=2$，上式给出 $R\ge 4r/5$。若进一步取 $b=0$，则单纯把部分系数改动为 $2^q$ 的整数倍，仍会留下至少 $r$ 的秩。后一结论也可以直接检验，因为每个跨越切割的共享指标给出一个独立的对角取值，原矩阵的秩在模二约化时保持，故同余矩阵在有理数上的秩至少为 $r$。
+
+分母控制有一个具体障碍。对整数 $J,L\ge2$，令 $Y=I_J$，并取
+\[
+Z_{ij}=L^{i-j}=L^i L^{-j}\qquad(1\le i,j\le J).
+\]
+$Z$ 的秩只有一。其对角元与单位矩阵相同，严格下三角的系数全为 $L$ 的倍数，严格上三角的系数绝对值至多 $L^{-1}$。因此 $Y-Z$ 可以拆成整除误差和小范数误差，后者的欧氏范数至多 $J/L$。当 $L=2^q$ 时，$Z$ 的共同分母却需要 $b=q(J-1)$ 位，因而 $q/(q+b)=1/J$。代回秩界会看到，下界允许秩降到一附近。这个例子解释了双误差估计为什么同时跟踪同余精度和分母位数。\cite{oaiArithmeticTensor}
+
+\section{从局部比较到周期}
+\index{阿代尔比较|hyperpage}
+
+设 $K$ 为数域，$K_v$ 为它在位置 $v$ 的完备化。标量的局部与整体关系可由乘积公式说明。以 $\mathbb Q$ 为例，令 $|a|_p=p^{-v_p(a)}$，则
+\[
+|a|_\infty\prod_p |a|_p=1\qquad(a\in\mathbb Q^\times).
+\]
+例如 $a=12$ 时，非平凡因子相乘为 $12\cdot 2^{-2}\cdot 3^{-1}=1$。在张量情形，阿代尔比较预印本对全虚数域上的张量，用张量的高度控制局部比较差的加权和。配套的周期手稿将这一比较用于多个 Hodge 滤过，并研究周期之间的代数关系。\cite{oaiAdelicTensor,oaiTensorPeriods}
+
+\subsection{张量高度与局部比较差}
+\index{张量高度|hyperpage}
+
+设 $K$ 为全虚数域，令 $n_v=[K_v:\mathbb Q_v]/[K:\mathbb Q]$，其中 $\mathbb Q_v$ 表示 $v$ 下方的有理数域完备化。选定各因子的基，对非零张量 $T$ 用 $F_v(T)$ 表示系数范数，在无穷处取欧氏范数，在有限处取最大值范数。采用自然对数，定义
+\[
+h(T)=\sum_v n_v\log F_v(T).
+\]
+由于 $F_v(cT)=|c|_v F_v(T)$，数域乘积公式给出 $h(cT)=h(T)$（$c\in K^\times$）。标量情形 $h(c)=0$。另一个例子是矩阵 $\operatorname{diag}(1,p^m)$。当 $m\ge1$，它在模 $p$ 约化后总是秩一，无法从这个秩读出 $m$。行列式的对数绝对值却在 $p$ 处给出 $-m\log p$，在无穷处给出 $m\log p$。这说明为什么局部比较同时需要离散的张量测度和系数的大小信息。
+
+阿代尔比较手稿构造了整体几何泛函 $H$，并对每个 $\lambda>0$ 和每个位置 $v$ 给出局部泛函 $P_v$ 的概率分布，使
+\[
+P_v(T)\le H(T)+\lambda\log F_v(T),\qquad
+\sum_v n_v\bigl(\mathbb E P_v(T)-H(T)\bigr)\ge 0 .
+\]
+令 $g_v=H(T)+\lambda\log F_v(T)-\mathbb E P_v(T)$。第一式给出 $g_v\ge0$，再加权求和并用第二式得到
+\[
+0\le\sum_v n_v g_v\le \lambda h(T).
+\]
+所以高度小意味着局部上界的总比较差小，任何一个具有大比较差的位置都必须在这个预算中付出相应权重。对非零标量 $c$，取值退化为 $H(c)=0$、$P_v(c)=\lambda\log|c|_v$，全局平衡正是乘积公式。\cite{oaiAdelicTensor}
+
+\subsection{从滤过的位移检测周期关系}
+
+递减滤过 $F^\bullet V$ 满足 $F^{p+1}V\subseteq F^pV$。在适配基中，若 $e$ 属于第 $p$ 级、$f$ 属于第 $q$ 级，剪切 $e\mapsto e+f$ 在 $q\ge p$ 时保持滤过。在 $q<p$ 时，阿代尔比较手稿构造的度量把这种越级记录为平方位移 $2(p-q)$。手稿进一步研究穿孔直线上带极化的零权整变分。在其高度与测试条件下，每个尺度可以从预定的两组嵌入中各选一个嵌入，使同一对嵌入适用于预先选定的一组测试，且各测试的归一化平方位移沿固定非主超滤子具有相同极限。\cite{oaiAdelicTensor}
+
+周期手稿在适用的数域点上考虑 Betti--de Rham 比较同构 $c_U$。给定整 Betti 行向量 $e$，比较后得到的行 $e c_U^{-1}$ 可以对代数 de Rham 向量 $v$ 求值。若存在 $v\ne0$ 使 $e(c_U^{-1}v)=0$，就得到一条代数系数线性关系。手稿的固定直线检验断言，在其比较系统的假设下，若 $e$ 的 Galois 平移在基域每次有限扩张后仍张成 $\mathbb Q_2$ 上的对偶空间，则这样的 $v$ 必为零。检验思路是在候选关系给出的直线上赋予任意高的滤过指标，而来自局部比较的界与这个指标无关，二者产生矛盾。进一步分析代数关系时，周期手稿在同一比较框架中考察张量幂，以容纳周期的乘积。\cite{oaiTensorPeriods}
+
+\section{Schanuel 猜想与指数值}
+\index{Schanuel 猜想|hyperpage}
+
+复数版 Schanuel 猜想断言，若 $z_1,\ldots,z_m\in\mathbb C$ 在 $\mathbb Q$ 上线性无关，则
+\[
+\operatorname{trdeg}_{\mathbb Q}
+\mathbb Q(z_1,\ldots,z_m,e^{z_1},\ldots,e^{z_m})\ge m .
+\]
+取 $z_1=1$、$z_2=i\pi$，利用 $e^{i\pi}=-1$，得到 $\mathbb Q(e,i\pi)$ 的超越次数为 $2$。添入代数元 $i$ 不改变超越次数，因而 $e$ 与 $\pi$ 代数无关。$p$ 进版本在 $p$ 进指数的收敛开圆盘 $|z|_p<p^{-1/(p-1)}$ 内，以 $\exp_p(z_j)$ 代替 $e^{z_j}$，给出对应的超越次数下界。\cite{oaiSchanuel}
+
+同组手稿还将框架用于奇数点的 $\zeta$ 值、阿贝尔簇的 Mumford--Tate 猜想，以及 Leopoldt 和 Gross--Kuz'min 猜想。奇数点的应用断言 $\pi,\zeta(3),\zeta(5),\ldots$ 联合代数无关，即任意有限子组在 $\overline{\mathbb Q}$ 上没有非零多项式关系。\cite{oaiTensorLean}
+
+\section{扩展黎曼猜想与核验范围}\label{sec:atg-erh-proof}
+\index{扩展黎曼猜想|hyperpage}
+
+扩展黎曼猜想把第~\ref{chap:analytic-number-theory}~章的零点问题推广到任意数域 $K$ 的 Dedekind $\zeta$ 函数，断言
+\[
+0<\operatorname{Re}s<1,\quad \zeta_K(s)=0
+\quad\Longrightarrow\quad \operatorname{Re}s=\tfrac12 .
+\]
+$K=\mathbb Q$ 给出经典黎曼猜想。以下按 OpenAI 原稿《The Extended Riemann Hypothesis for Dedekind Zeta Functions》的导论、证明提纲及正文展开。原稿把偏离临界线的零点转化为一族加权素数和的超额，再用这个超额和张量的几何构造，对同一个张量量给出相反的界。以下沿用原稿的自然对数。\cite{oaiDedekindERH}
+
+\subsection{Stepanov--Bombieri 类比}
+
+该手稿借鉴 Stepanov--Bombieri 方法，即在有限域曲线上构造在各有理点高阶消失的函数，再由极点次数约束点数。在整数情形，类似的计数起点是
+\[
+p^r\mid a\ \ \text{对所有素数 }p\le M
+\quad\Longrightarrow\quad
+r\sum_{p\le M}\log p\le\log|a|
+\qquad(a\in\mathbb Z\setminus\{0\}) .
+\]
+这里整除指数对应消失阶。先在有限域上看这个比较如何产生点数界。设 $\mathcal C/\mathbb F_Q$ 为光滑射影几何连通曲线，属为 $g$，选一个有理点 $P_\infty$。如果非零函数 $F$ 只可能在 $P_\infty$ 有极点，极点阶至多 $D$，并在其余每个有理点至少消失 $r$ 阶，那么主除子的次数为零给出
+\[
+r\bigl(\#\mathcal C(\mathbb F_Q)-1\bigr)\le \deg(F)_0=\deg(F)_\infty\le D.
+\]
+在射影直线上取 $P_\infty=\infty$，$F(t)=(t^Q-t)^r$。$t^Q-t$ 在每个 $a\in\mathbb F_Q$ 有一个单零点，因为其形式导数为 $-1$。$F$ 的极点阶是 $rQ$，故这个算例恰好达到仿射点数界 $Q$。
+
+\paragraph{Bombieri 的两张乘法映射。}
+按原稿的平方域情形，设 $Q=r^2$、$r>(g+1)^2$，写 $L_j=L(jP_\infty)$，即只许在 $P_\infty$ 有至多 $j$ 阶极点的函数空间。取 $a=r-1$、$b=r+2g$、$U=\{u^r:u\in L_a\}$，比较
+\[
+\begin{aligned}
+\Phi\colon U\otimes_{\mathbb F_Q} L_b &\longrightarrow L_{ar+bQ},
+& w\otimes v &\longmapsto wv^Q,\\
+\Psi\colon U\otimes_{\mathbb F_Q} L_b &\longrightarrow L_{ar+b},
+& w\otimes v &\longmapsto wv .
+\end{aligned}
+\]
+对每个 $P\in\mathcal C(\mathbb F_Q)\setminus\{P_\infty\}$，$v(P)^Q=v(P)$，所以这两张映射求值后相同。另一方面，可以在 $L_a,L_b$ 中分别选择极点阶互异的基。若两个基元素的极点阶为 $i,j$，则 $u^rv^Q$ 的极点阶为 $ri+Qj$。因为 $0\le ri<Q$，这些阶两两不同，故 $\Phi$ 是单射。Frobenius 在常数域上是自同构，所以取 $r$ 次幂没有改变 $\dim L_a$；再由 Riemann--Roch 及 $ar+b=Q+2g$ 得
+\[
+\dim\ker\Psi \ge (r-g)(r+g+1)-(Q+g+1)=r-(g+1)^2>0 .
+\]
+取非零的 $T=\sum_i u_i^r\otimes v_i\in\ker\Psi$。$F=\Phi(T)$ 非零，且
+\[
+F=\sum_i u_i^r v_i^Q=\left(\sum_i u_i v_i^r\right)^r .
+\]
+它在每个 $P\ne P_\infty$ 的有理点消失，因此消失阶至少为 $r$。代入极点阶上界 $D=ar+bQ$ 得到 $\#\mathcal C(\mathbb F_Q)\le Q+(2g+1)r$。这是原稿用来说明构造机制的一侧点数界。两个关键条件是局部求值相等，以及 $\Phi$ 在全局保持单射。它们共同保证辅助函数既有高阶零点又非零。\cite{oaiDedekindERH}
+
+\paragraph{与算术构造的对应。}
+原稿先用 Vandermonde 行列式说明这个思路。若 $y_0,\ldots,y_M$ 为互异整数，且所有差的绝对值至多为 $B$，则
+\[
+V=\prod_{i<j}(y_j-y_i)\ne0,\qquad
+\sum_{p\le M}\sum_{j=1}^{M}\left\lfloor j/p\right\rfloor\log p
+\le\log|V|\le\binom{M+1}{2}\log B .
+\]
+左边来自各模 $p$ 剩余类内的碰撞，右边来自差的大小。对两端都除以次数 $\binom{M+1}{2}$，可以看出单纯把 $V$ 提高到某个幂不会改善归一化不等式。原稿的张量构造用多个位置上的共享指标来组织多重性，同时用一个几何泛函衡量这些操作所需的代价。\cite{oaiDedekindERH}
+
+\subsection{把偏线零点变成持续的素数超额}
+
+先看经典情形。固定一个足够大的辅助素数 $q$，令 $X$ 趋于无穷。对由区间组成的集合 $E$ 和伸缩参数 $s>0$，原稿写
+\[
+|E|_{\log}=\int_E\frac{dt}{t}=\log q,\qquad
+S(X,s;E)=\sum_{sp/X\in E}d_p\log p,\qquad d_p=\frac{p-1}{p^2}.
+\]
+$p$ 是被计数的素数。区间 $(1,q]$ 的对数长度为 $\log q$，因此其伸缩对应的加权素数和以 $\log q$ 为主项。把对数轴上的小区间分别平移整数倍 $\log q$，可以选到不同的素数，同时保持这个长度预算。权重 $d_p=1/p-1/p^2$ 来自后面的局部估值。
+
+由函数方程，若经典黎曼猜想失败，可取一个实部大于 $1/2$ 的零点。原稿用显式公式把光滑的素数幂和写成主项与零点贡献。在对数尺度上用方差与 $\log X$ 成正比的高斯核平滑，抑制虚部很大的零点，再选择伸缩区间使占主导的共轭零点贡献为正。接着把光滑权重转成实际区间的选择。在每个模 $\log q$ 的平移轨道上，权重之和为一，可以按这些权重为短区间选取平移代表。原稿证明可使同一组区间在所需的全部伸缩下都保持超额，剪去端点附近的小区间后仍然成立。
+
+具体地，取小的 $\delta>0$，置 $\xi=\delta/1000$，选取 $q$ 的整数次幂 $m\asymp X^{1/2-\delta}$。超额引理给出的尺度为
+\[
+S(X,s;E)\ge\log q+m^{-1+\xi},\qquad
+mS(X,s;E)\ge m\log q+m^\xi .
+\]
+第二式说明为什么构造需要达到多重性 $m$。若允许输出多出 $A=\lfloor\sqrt{\log m}\rfloor$ 个 $q$ 进位，非零输出 $y$ 的大小仍可满足 $\log |y|\le(m+A)\log q$。固定 $q$ 后，额外的大小支出 $A\log q$ 小于被多重性放大的超额 $m^\xi$。\cite{oaiDedekindERH}
+
+\subsection{张量版乘积公式与素数处的多重性}
+
+原稿使用一个统一定义在 $\overline{\mathbb Q}$ 上的几何泛函 $H$。因此在各个局部论证中为系数添入根时，同一个张量在特征零处的比较基准仍然是 $H$。对数域 $F$ 上的非零整系数张量 $U$，令 $B_v(U)$ 为有限处 $v$ 所有合格局部泛函的上确界，取原稿归一化参数 $\lambda=1$。阿代尔比较给出
+\[
+0\le\sum_{v\text{ 有限}}n_v\bigl(H(U)-B_v(U)\bigr)
+\le \sum_{v\mid\infty}n_v\log F_v(U).
+\]
+这里 $F_v(U)$ 在无穷处为系数的欧氏范数，$n_v$ 为归一化局部次数。该式把同一张量在各有限处的亏量集中到一个无穷处大小预算中。估计某个有限处的亏量时，必须给这里的上确界提供上界。
+
+一个两点算例是
+\[
+U=\begin{pmatrix}1&1\\1&1+p\end{pmatrix}
+\longmapsto\operatorname{diag}(1,p).
+\]
+箭头处的初等行列变换及其逆都在 $p$ 处整。两点距离取一时，全局泛函按矩阵秩给出 $\log 2$，原稿选定归一化的局部泛函则给出 $\log(1+p^{-1})$。于是即使所有原始系数都是 $p$ 进单位，两个行向量模 $p$ 的重合仍能产生正亏量。\cite{oaiDedekindERH}
+
+为了组织高次幂，原稿把整数信号 $z$ 放入多项式平移矩阵。其第 $\ell-k$ 次项系数为
+\[
+[Y^{\ell-k}](Y+z)^\ell=\binom{\ell}{k}z^k .
+\]
+取这些矩阵的张量积，并按总行、列次数分块，每块的总幂次数由这两个次数的差确定。对每块的泛函值加上次数的线性得分，再按副本数归一化取上确界，得到原稿所称的压力。提高每次幂的得分会提高那些使用较多幂的块的权重。这样可以在同一个尺度下比较多项式块的几何代价、系数大小和局部估值。
+
+在经典情形的素数 $p$ 处，$z^p\equiv z\pmod p$ 把两种尺度上的幂联系起来。原稿用类似 Dwork 分裂函数的生成级数修正这一关系，其 $j$ 次修正系数的 $p$ 进估值至少为 $j d_p$。原稿用标签检验把这个估值变成可随张量构造传播的保证。一个有效标签在局部压力比较中给每次幂提供 $d_p\log p$ 的节省。输出在相关尺度和方向上都得到 $m$ 个标签时，所有选定素数合计提供每次幂 $mS(X,s;E)$ 的节省。对一个输出的 $k$ 次幂，若组合系数要补足每次幂至少 $R=m^\xi/2$ 的差额，就需要
+\[
+kR\le\log\binom{\ell}{k}\le k\log(e\ell/k),
+\qquad k>0,
+\]
+从而 $k/\ell\le e^{1-R}$。这是压力上界压低有效幂次数的单块算例。原稿再利用分段线性几何剖面处理多个位置的读出，在不同尺度上递推，并通过特征零插值恢复确切输出标签，最后才对数组系数取模。\cite{oaiDedekindERH}
+
+\subsection{额外数位与同一个张量的两条界}
+
+原稿构造一个张量 $T$ 来保存输入和读出所需的数据，再附加辅助剩余类及 $n$ 个完整输出的副本，得到 $T^+$。完整输出复制到平面上指定的点。令 $J$ 为辅助素数 $q$ 处的剩余域泛函，$\mathcal B_{\rm low}$ 为复制辅助剩余类所允许的总增量。原稿统一比较
+\[
+e(T)=\frac{J(T^+)-H(T)-\mathcal B_{\rm low}}{n}.
+\]
+$J(T^+)$ 对数组系数约化，基向量的标签仍代表确切输出。例如标记 $0$ 和 $q$ 的两个基向量保持区分。原稿的算术上界将上节的压力估计、跨尺度递推与插值合在一起。在素数超额成立时，对每个符合输出大小、放置规则及标签检验的张量族，都有 $e(T)\le o(1)$。
+
+几何分支要构造同时通过标签检验、又能使这个差值足够大的张量族。在 $\mathbb Q$ 上，先写 $y=Y_0+q^mY_1$，其中 $Y_0\bmod q^m$ 和 $Y_1\bmod q^A$ 独立取值。原稿的一位数原型是将 $y=u+q^m v$ 分成 $u+q^m(v-b^m)$ 与 $(qb)^m$。由于 $m$ 是 $q$ 的幂，$b^m\equiv b\pmod q$，这个替换保留剩余类所看到的那一位，并在幂信号上提供 $m$ 个因子供标签检验使用。完整构造把输出写成校正余项与多个高位信号之和。原稿先构造低位信号和高位初始信号，再完成每个高位的张量电路，最后组合全部数位并控制进位。各信号的平面放置和可读方向被安排成同一个张量族通过全套标签检验。
+
+在最终的几何估计中，辅助剩余类的共享贡献以及 $H$ 与 $J$ 的相应项按原稿的组合估计抵消到允许误差，额外的 $A$ 个独立数位仍在确切输出副本中留下增量。原稿的几何构造定理给出
+\[
+e(T)\ge\frac{\Delta\log q}{100}\,A-o(A),\qquad
+\Delta=\frac12\int_2^3\frac{dt}{(1+t^2)^{3/2}}>0 .
+\]
+这里 $\Delta$ 是原稿指定方向区间产生的常数。几何构造只用伸缩区间的规则性，素数超额用于算术上界。两条界适用于固定的同一对 $H,J$ 和同一个构造出的张量族。$A\to\infty$ 时，几何下界趋于正无穷，与 $e(T)\le o(1)$ 矛盾。这是原稿排除偏线零点的闭合步骤。\cite{oaiDedekindERH}
+
+\subsection{从有理数推广到任意数域}
+
+若某个数域 $k$ 的 $\zeta_k$ 有反例，原稿先取它在 $\mathbb Q$ 上的正规闭包 $K$。对 $K/k$ 的不可约特征 $\psi$ 记 $n_\psi=\operatorname{ord}_\rho L(s,\psi,K/k)$，令 $m_K=\operatorname{ord}_\rho\zeta_K$。把形式特征 $\sum_\psi n_\psi\psi$ 限制到各循环子群，用 Artin 形式论将其系数写为有限阶 Hecke $L$ 函数的零点阶。后者在开临界带内全纯，故这些阶非负，且在每个循环子群上的限制是次数 $m_K$ 的特征。特征正交性于是给出 $\sum_\psi n_\psi^2\le m_K^2$。平凡特征的 Artin 函数是 $\zeta_k$，因此 $\zeta_k$ 在 $\rho$ 处有零点会迫使 $m_K>0$。这一步把任意数域的反例变成 Galois 数域的反例。
+
+令 $d=[K:\mathbb Q]$，$C$ 为 $\operatorname{Gal}(K/\mathbb Q)$ 的一个共轭类。显式公式与 Artin 特征展开用来选择能检测该零点的 Frobenius 类。对未分歧素数 $p$，计数权重变成
+\[
+d_p\log p\,
+\frac{\mathbf 1_C(\operatorname{Frob}_p)}{|C|}.
+\]
+由 Chebotarev 密度定理，类指示函数除以 $|C|$ 后的均值是 $1/d$，故主项变成 $(\log q)/d$。实际局部求和固定一个代表 $h$，取满足 $\operatorname{Frob}_v=h^{-1}$ 的地方，并按 $[K_v:\mathbb Q_p]/d$ 加权。此时 $h(z)^p\equiv z\pmod v$ 代替 $z^p\equiv z\pmod p$。超额引理给出超过新主项至少 $m^{-1+\xi}$ 的一致下界。
+
+几何构造则选一个在 $K$ 完全分裂的辅助素数 $q$，使其上有主素理想 $(\alpha)$，剩余域仍为 $\mathbb F_q$。它用模 $\alpha^j$ 的数位代替整数的模 $q^j$ 数位。由单位定理可为 $(\alpha^j)$ 选择生成元 $\beta_j$，使每个复嵌入下均有 $|\sigma(\beta_j)|\asymp_K q^{j/d}$。因此每位的对数大小成本为 $(\log q)/d$，正好与素数和的新主项相配。调整 Frobenius、局部权重和数位构造后，原稿在正规闭包上得到同样的两条界，由此推出任意数域版本。\cite{oaiDedekindERH}
+
+\subsection{形式化核验}
+
+OpenAI 的第 384 组 Lean 提交包含任意数域的 Dedekind $\zeta$ 版本、经典版及本原 Dirichlet 特征版，还包含有限阶 Hecke $L$ 函数和 Artin $L$ 函数的相关结论。Sutherland 的独立机器检查接受了提交的形式命题。该检查对应提交中的定义与陈述，原稿论证的阅读可依次查找 \emph{One interval of dilations}、\emph{Adelic comparison over all number fields}、\emph{Arithmetic bound}、\emph{Digit theorem}、\emph{Geometric construction} 和最后的 \emph{Proof of the main theorem}。\cite{oaiDedekindERH,sutherlandDedekindERH}
+
+截至 2026 年 12 月 13 日，Sutherland 的报告记录了复数 Schanuel 命题、$e$ 与 $\pi$ 代数无关等命题的导出证明通过检查。逐模块重放因内存需要只完成了一部分。OpenAI 公布的第 382 组 Comparator 范围列有复数及 $p$ 进 Schanuel 命题，但未收录一般张量界、Hodge 滤过的阿代尔比较、周期关系的单值群定理和阿贝尔簇的 Mumford--Tate 猜想。这些部分的阅读依据仍为原始预印本。\cite{oaiTensorLean,sutherlandSchanuel}
+
+\end{document}
